@@ -5,13 +5,57 @@ A standalone, lightweight Windows desktop application built with **PyQt6** that 
 This application processes student, researcher, or patron checkouts locally by communicating directly with the Alma REST APIs. It is explicitly designed to bypass dynamic cross-library routing traps by locking transactions into a fixed circulation context defined completely in an external settings file.
 
 ---
+# Alma API Gateway Provisioning Guide
+
+This section outlines the workflow required to register an application profile within the ExLibris developer framework, provision required resource endpoints, and generate an active production or sandbox authentication token.
+
+---
+
+## 🔐 API Credential & Endpoint Provisioning
+
+Before configuring the workstation `settings.ini` file, your institution's system administrator must generate a valid REST API key with appropriate permissions.
+
+### Step 1: Access the ExLibris Developer Hub
+1. Navigate to the official [ExLibris Developer Network Portal](https://developers.exlibrisgroup.com/).
+2. If your institution does not have a profile, click **Sign Up** to provision an administrative developer account.
+3. If you have an active profile, select **Login** and authenticate using your institutional developer credentials.
+
+### Step 2: Initialize an Application Container
+1. Once authenticated, click on the **Dashboard** option located in the top-right management bar.
+2. In the left-hand navigation sidebar, select **Applications**.
+3. Click the **Build Application** or **Add Application** button to instantiate a fresh project container.
+4. Provide a descriptive name for the terminal node (e.g., `Main_Floor_Self_Checkout_Kiosk`).
+
+### Step 3: Configure Endpoint Resource Scopes
+To enable successful user authentication and checkout executions, the application container requires read/write authorization over two distinct Alma subsystem modules. 
+
+Add the following API permissions to the container:
+* **Users API**: Set scope to **Read/Write**. *(Required to validate patron barcodes and attach dynamic loan records to user accounts).*
+* **Bibs API**: Set scope to **Read/Write** or **Read-Only** depending on institutional policy. *(Required to pull bibliographic item metadata and verify barcode status during inventory transactions).*
+
+### Step 4: Define Environment Targets & Token Generation
+1. Locate the **Environment** toggle within your application configuration framework.
+2. Select the target operational database mapping:
+   * **Sandbox**: For testing code updates against simulated circulation rules.
+   * **Production**: For actual terminal deployments routing live transactions on the library floor.
+3. Save the configurations. The platform will automatically render a long cryptographic hash token string.
+4. Copy this token string and map it directly to the `APIKey` parameter within your deployment node's `settings.ini` profile.
+
+---
+
+## 🔒 Security Infrastructure Rule
+> [!WARNING]
+> **API Key Confidentiality Notice:** The generated token grants deep administrative read/write programmatic access to your library automation system. Never share this key via communication loops, and ensure that any folder containing configuration files on development machines has local `.gitignore` protection explicitly active to prevent committing keys to public version control systems.
+
+---
+
 
 ## 🚀 End-User Installation Guide (No Python Required)
 
 If you just want to run the kiosk on a workstation without dealing with code, follow these steps:
 
 1. Go to the **Releases** section on the right side of this GitHub repository page.
-2. Download the latest compiled `kiosk.exe` and `settings.ini` file.
+2. Download the latest compiled `kiosk.exe` and `settings.ini` files.
 3. Place downloaded files into a permanent deployment folder on the workstation (e.g., `C:\Kiosk\`).
 4. **Important:** Place a custom branding image named `logo.png` in that same folder if you want your institution's logo to display in the header interface.
 5. Edit `settings.ini`.
