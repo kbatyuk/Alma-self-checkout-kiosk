@@ -11,10 +11,10 @@ This application processes student, researcher, or patron checkouts locally by c
 If you just want to run the kiosk on a workstation without dealing with code, follow these steps:
 
 1. Go to the **Releases** section on the right side of this GitHub repository page.
-2. Download the latest compiled `kiosk.exe` file.
-3. Place `kiosk.exe` into a permanent deployment folder on the workstation (e.g., `C:\Kiosk\`).
+2. Download the latest compiled `kiosk.exe` and `settings.ini` file.
+3. Place downloaded files into a permanent deployment folder on the workstation (e.g., `C:\Kiosk\`).
 4. **Important:** Place a custom branding image named `logo.png` in that same folder if you want your institution's logo to display in the header interface.
-5. Double-click `kiosk.exe` to launch it. On the very first launch, the application will automatically generate a default configuration file named `settings.ini` in the same directory.
+5. Edit `settings.ini`.
 
 ---
 
